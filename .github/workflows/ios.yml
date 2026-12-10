@@ -42,13 +42,13 @@ jobs:
           channel: stable
           cache: true
           
- - name: Initialize Rust Core
+      - name: Initialize Rust Core
         run: |
           git submodule sync --recursive
           git submodule update --init --recursive
           test -f rust/core/Cargo.toml
-          
- - name: Install dependencies
+
+      - name: Install dependencies
         run: flutter pub get
 
       - name: Build iOS（未签名）
