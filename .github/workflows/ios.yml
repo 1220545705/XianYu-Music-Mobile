@@ -50,13 +50,26 @@ jobs:
 
       - name: Install dependencies
         run: flutter pub get
-
+        
+      - name: Prebuild Rust Core Framework
+        run: |
+          chmod +x scripts/ios-rust-hook.sh
+          PLATFORM_NAME=iphoneos ./scripts/ios-rust-hook.sh
+          echo "Checking Rust framework..."
+          test -s ios/Frameworks/xianyu_core.framework/xianyu_core
+          ls -lh ios/Frameworks/xianyu_core.framework/
       - name: Build iOS（未签名）
         # --no-codesign：CI 无签名证书，先出未签名包；
         # 侧载工具（Sideloadly 等）安装时会用自己的证书重新签名。
         # Runner scheme 会连带构建 XianYuWidget 扩展。
         run: flutter build ios --release --no-codesign
-
+        
+      - name: Verify embedded Rust Framework
+        run: |
+          APP="build/ios/iphoneos/Runner.app"
+          ls -lah "$APP/Frameworks/"
+          test -s "$APP/Frameworks/xianyu_core.framework/xianyu_core"
+          echo "SUCCESS: xianyu_core.framework is embedded."
       - name: Package unsigned ipa
         run: |
           VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d+ -f1)
