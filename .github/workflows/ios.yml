@@ -16,9 +16,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
-  with:
-    submodules: recursive
-    fetch-depth: 0
+        with:
+          submodules: recursive
+          fetch-depth: 0
 
       - name: Setup Rust
         # xianyu_core.podspec 的 script_phase 会在 Xcode 构建期调用
