@@ -41,8 +41,14 @@ jobs:
           flutter-version: "3.47"
           channel: stable
           cache: true
-
-      - name: Install dependencies
+          
+ - name: Initialize Rust Core
+        run: |
+          git submodule sync --recursive
+          git submodule update --init --recursive
+          test -f rust/core/Cargo.toml
+          
+ - name: Install dependencies
         run: flutter pub get
 
       - name: Build iOS（未签名）
