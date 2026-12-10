@@ -142,6 +142,7 @@ dependencies:
 # 插件层分享回执兜底（TencentKitPlugin shareListenerWrapper + XyQQShare 日志）：
 # 显式 result=cancel 才判取消，其余无回执/未知回执一律按成功兜底。
 dependency_overrides:
+ video_player_avfoundation: 2.12.1
   tencent_kit:
     path: third_party/tencent_kit
   # audio_service 本地 patch：MediaSession 上报 CONTENT_TYPE_MUSIC，否则在鸿蒙
